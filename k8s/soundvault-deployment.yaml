@@ -1,0 +1,19 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: soundvault-deploy
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: soundvault
+  template:
+    metadata:
+      labels:
+        app: soundvault
+    spec:
+      containers:
+        - name: soundvault
+          image: perdixcloud/soundvault:1.0
+          ports:
+            - containerPort: 8080
